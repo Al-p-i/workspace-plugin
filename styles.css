@@ -1,8 +1,55 @@
-/*
+/* Agent Workspace Plugin Styles */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* Agent callout styling - visually distinct */
+.markdown-preview-view .callout[data-callout="agent"],
+.markdown-source-view .callout[data-callout="agent"] {
+	border-left-color: var(--interactive-accent);
+	background-color: var(--background-secondary-alt);
+	border-radius: 6px;
+	margin: 12px 0;
+	padding: 12px;
+}
 
-If your plugin does not need CSS, delete this file.
+/* Agent block container in reading mode */
+.agent-block-container {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	padding: 12px;
+	margin: 8px 0;
+	background-color: var(--background-secondary);
+}
 
-*/
+.agent-prompt {
+	font-family: var(--font-monospace);
+	background-color: var(--background-primary);
+	padding: 8px;
+	border-radius: 3px;
+	margin-bottom: 8px;
+	border-left: 3px solid var(--interactive-accent);
+}
+
+.agent-status {
+	font-size: 0.9em;
+	color: var(--text-muted);
+	margin-top: 8px;
+}
+
+/* Status indicators */
+.agent-status::before {
+	content: "🤖 ";
+}
+
+/* Code block styling within agent callout */
+.markdown-preview-view .callout[data-callout="agent"] pre,
+.markdown-source-view .callout[data-callout="agent"] pre {
+	margin: 8px 0;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+}
+
+.markdown-preview-view .callout[data-callout="agent"] code,
+.markdown-source-view .callout[data-callout="agent"] code {
+	font-family: var(--font-monospace);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
