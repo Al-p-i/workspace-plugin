@@ -53,3 +53,13 @@
 	white-space: pre-wrap;
 	word-wrap: break-word;
 }
+
+/* @agent invocation highlight - reading view and editor */
+.agent-invocation,
+.cm-content .agent-invocation {
+	background-color: var(--background-secondary-alt);
+	border-radius: 4px;
+	padding: 1px 4px;
+	border-left: 2px solid var(--interactive-accent);
+	font-weight: 500;
+}

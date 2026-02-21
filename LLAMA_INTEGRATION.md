@@ -97,12 +97,7 @@ Context from the document:
 Current task:
 {request.prompt}
 
-Please execute this task. Provide:
-1. A clear summary of what you did (start with "Summary:")
-2. Detailed output of your actions
-3. List of actions taken (as a bulleted list)
-
-Be specific, actionable, and concise."""
+Respond with the direct output or answer. For simple questions (e.g. factual, retrieval), give only the answer. For multi-step tasks you may add a brief summary and the key result; avoid boilerplate like "List of actions taken" unless the task explicitly asks for it. Be specific and concise."""
 
         # Call Ollama API
         response = requests.post(

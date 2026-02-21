@@ -2,6 +2,7 @@ import { App, Editor, MarkdownView, Notice, Plugin, TFile } from 'obsidian';
 import { DEFAULT_SETTINGS, AgentWorkspaceSettings, AgentWorkspaceSettingTab } from './settings';
 import { AgentBlockParser, AgentBlock } from './agent-block-parser';
 import { AgentRunner, AgentRequest } from './agent-runner';
+import { registerAgentHighlight } from './agent-highlight';
 
 export default class AgentWorkspacePlugin extends Plugin {
 	settings: AgentWorkspaceSettings;
@@ -56,6 +57,9 @@ export default class AgentWorkspacePlugin extends Plugin {
 
 		// Add settings tab
 		this.addSettingTab(new AgentWorkspaceSettingTab(this.app, this));
+
+		// Highlight @agent in reading view and editor
+		registerAgentHighlight(this);
 
 		new Notice('Agent Workspace plugin loaded');
 	}

@@ -46,18 +46,13 @@ Context from the document:
 Current task:
 {request.prompt}
 
-Please execute this task. Provide:
-1. A clear summary of what you did
-2. Detailed output of your actions
-3. List of actions taken
-
-Be specific and actionable."""
+Respond with the direct output or answer. For simple questions (e.g. factual, retrieval), give only the answer. For multi-step tasks you may add a brief summary and the key result; avoid boilerplate like "List of actions taken" unless the task explicitly asks for it. Be specific and concise."""
 
         # Call ChatGPT API
         response = client.chat.completions.create(
             model="gpt-4",  # or "gpt-3.5-turbo" for faster/cheaper
             messages=[
-                {"role": "system", "content": "You are a helpful AI agent that executes tasks in an Obsidian workspace. Be concise, actionable, and provide clear summaries."},
+                {"role": "system", "content": "You are a helpful AI agent that executes tasks in an Obsidian workspace. Respond with the direct output or answer; avoid unnecessary structure unless the task asks for it."},
                 {"role": "user", "content": full_prompt}
             ],
             temperature=0.7,
@@ -177,19 +172,14 @@ ${context}
 Current task:
 ${prompt}
 
-Please execute this task. Provide:
-1. A clear summary of what you did
-2. Detailed output of your actions
-3. List of actions taken
-
-Be specific and actionable.`;
+Respond with the direct output or answer. For simple questions (e.g. factual, retrieval), give only the answer. For multi-step tasks you may add a brief summary and the key result; avoid boilerplate like "List of actions taken" unless the task explicitly asks for it. Be specific and concise.`;
 
     const response = await openai.chat.completions.create({
       model: 'gpt-4', // or 'gpt-3.5-turbo'
       messages: [
         {
           role: 'system',
-          content: 'You are a helpful AI agent that executes tasks in an Obsidian workspace. Be concise, actionable, and provide clear summaries.'
+          content: 'You are a helpful AI agent that executes tasks in an Obsidian workspace. Respond with the direct output or answer; avoid unnecessary structure unless the task asks for it.'
         },
         {
           role: 'user',

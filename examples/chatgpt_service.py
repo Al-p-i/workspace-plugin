@@ -131,13 +131,7 @@ Context from the document:
 Current task:
 {request.prompt}
 
-Please execute this task. Provide:
-1. A clear summary of what you did (start with "Summary:")
-2. Detailed output of your actions
-3. List of actions taken (as a bulleted list)
-
-Be specific, actionable, and concise. If this is a coding task, provide code examples.
-If this is a research task, provide findings. If this is a planning task, provide a structured plan."""
+Respond with the direct output or answer. For simple questions (e.g. factual, retrieval), give only the answer. For multi-step tasks you may add a brief summary and the key result; avoid boilerplate like "List of actions taken" unless the task explicitly asks for it. Be specific and concise. If this is a coding task, provide code examples. If this is a research task, provide findings. If this is a planning task, provide a structured plan."""
 
         # Call ChatGPT API
         response = client.chat.completions.create(
@@ -145,7 +139,7 @@ If this is a research task, provide findings. If this is a planning task, provid
             messages=[
                 {
                     "role": "system",
-                    "content": "You are a helpful AI agent that executes tasks in an Obsidian workspace. Be concise, actionable, and provide clear summaries. Always start your response with a 'Summary:' line."
+                    "content": "You are a helpful AI agent that executes tasks in an Obsidian workspace. Respond with the direct output or answer; avoid unnecessary structure unless the task asks for it."
                 },
                 {
                     "role": "user",
